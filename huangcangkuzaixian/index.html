@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄仓库在线_在线仓储管理_云仓查货平台</title>
+<meta name="description" content="黄仓库在线是专注在线仓储管理的云仓查货平台，提供库存查询、出入库看板、多仓协同与数据报表，助力商家实时掌控货物。">
+<meta name="keywords" content="黄仓库在线,在线仓储管理,云仓查货平台,库存查询">
+<meta name="author" content="黄仓库在线">
+<meta property="og:title" content="黄仓库在线_在线仓储管理_云仓查货平台">
+<meta property="og:description" content="黄仓库在线是专注在线仓储管理的云仓查货平台，提供库存查询、出入库看板、多仓协同与数据报表。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.huangcangku.online/">
+<style>
+:root{
+  --brand:#c8901e;
+  --brand-dark:#8f6410;
+  --brand-soft:#f7edd6;
+  --ink:#1e2430;
+  --ink-soft:#4a5364;
+  --line:#e2e5ec;
+  --bg:#f6f7fa;
+  --card:#ffffff;
+  --accent:#1f6f6b;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(30,36,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,1vw + .55rem,1.05rem);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,2.4vw,1.9rem)}
+h3{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand-dark);letter-spacing:1px}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(140deg,var(--brand),#e6b74a);
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(200,144,30,.35);
+}
+.nav-links{display:flex;align-items:center;gap:.15rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.45rem .8rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.93rem;font-weight:600;transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-dark)}
+.nav-links a.is-active{color:var(--brand-dark);background:var(--brand-soft)}
+.burger{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:42px;height:40px;cursor:pointer;padding:0;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 420px at 82% -10%,rgba(200,144,30,.22),transparent 60%),
+    linear-gradient(160deg,#ffffff 0%,#f3f5f9 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+  padding:clamp(2.4rem,6vw,4.6rem) 0;
+}
+.eyebrow{
+  display:inline-block;background:var(--brand-soft);color:var(--brand-dark);
+  font-weight:700;font-size:.8rem;letter-spacing:.12em;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero p.lead{color:var(--ink-soft);font-size:1.02rem;max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.3rem;border-radius:11px;
+  font-weight:700;font-size:.94rem;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .2s;
+}
+.btn-primary{background:linear-gradient(140deg,var(--brand),#dfa72f);color:#fff;box-shadow:0 8px 20px rgba(200,144,30,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(200,144,30,.4)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px)}
+.hero-metrics{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px dashed var(--line)}
+.hero-metrics div strong{display:block;font-size:1.45rem;color:var(--brand-dark)}
+.hero-metrics div span{font-size:.82rem;color:var(--ink-soft)}
+.hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:46em;margin-bottom:2rem}
+.section-head .kicker{color:var(--brand-dark);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.section-head h2{margin-top:.35rem}
+.section-head p{color:var(--ink-soft)}
+.bg-white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 1px 3px rgba(30,36,48,.04);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d8dde8}
+.card h3{margin-bottom:.5rem}
+.card p{color:var(--ink-soft);font-size:.93rem;margin:0}
+.card .num{
+  display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:.85rem;margin-bottom:.8rem;
+}
+
+/* filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.5rem}
+.search-box{display:flex;flex:1 1 260px;gap:.5rem}
+.search-box input{
+  flex:1;padding:.65rem .9rem;border:1px solid var(--line);border-radius:11px;font-size:.93rem;background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(200,144,30,.18)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  padding:.38rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.85rem;color:var(--ink-soft);cursor:pointer;font-weight:600;transition:.2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-hint{padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft);text-align:center;display:none}
+
+.module-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.module{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.module:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.module img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.module .body{padding:1.1rem;display:flex;flex-direction:column;flex:1}
+.module .meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--ink-soft);margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line)}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;margin-bottom:.55rem}
+
+/* timeline */
+.timeline{display:grid;gap:1rem}
+.tl-item{
+  display:grid;grid-template-columns:110px 1fr;gap:1rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.tl-item:hover{border-color:var(--brand);box-shadow:var(--shadow)}
+.tl-date{font-weight:800;color:var(--brand-dark);font-size:.9rem}
+.tl-item p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+/* stats band */
+.band{
+  background:linear-gradient(150deg,#20283a 0%,#2c3549 100%);
+  color:#f2f4f8;border-radius:var(--radius);padding:clamp(1.8rem,4vw,2.8rem);
+}
+.band h2{color:#fff}
+.band .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:1.6rem}
+.band .grid-4 div strong{display:block;font-size:clamp(1.5rem,3vw,2.1rem);color:#e8b743}
+.band .grid-4 div span{font-size:.84rem;color:#b7c0d2}
+.band p{color:#c4ccdb}
+
+/* interaction panel */
+.action-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .95rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-weight:600;font-size:.86rem;cursor:pointer;
+  transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.mini-btn.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.mini-btn.is-saved{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1rem 1.2rem;background:none;border:0;cursor:pointer;
+  font-weight:700;font-size:.98rem;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .chev{color:var(--brand-dark);transition:transform .25s;font-size:1.1rem}
+.faq-item.open .faq-q .chev{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{padding-bottom:1.1rem}
+.faq-a p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+/* footer */
+footer{background:#1a2030;color:#c3c9d6;padding:clamp(2.2rem,5vw,3.4rem) 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:2rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.06em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.88rem}
+footer a:hover{color:#e8b743}
+.footer-bottom{border-top:1px solid #2a3247;margin-top:2rem;padding-top:1.2rem;font-size:.8rem;color:#8d97ab;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+/* toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1e2430;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand-dark);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-soft)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .module-list{grid-template-columns:repeat(2,1fr)}
+  .band .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4vw 1rem;gap:.2rem;
+    display:none;box-shadow:0 14px 26px rgba(30,36,48,.1);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem}
+  .grid-3,.grid-2,.module-list{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr;gap:.35rem}
+  .footer-grid{grid-template-columns:1fr}
+  .band .grid-4{grid-template-columns:1fr 1fr}
+  .hero-metrics{gap:1rem}
+}
+@media (max-width:420px){
+  .logo{font-size:1rem}
+  .cta-row .btn{flex:1 1 100%;justify-content:center}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"黄仓库在线",
+  "url":"https://www.huangcangku.online/",
+  "description":"黄仓库在线是专注在线仓储管理的云仓查货平台，提供库存查询、出入库看板、多仓协同与数据报表服务。",
+  "foundingDate":"2018-06-01",
+  "areaServed":"CN",
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"客户服务",
+    "telephone":"400-820-6600",
+    "availableLanguage":["zh-CN"]
+  },
+  "sameAs":["https://www.huangcangku.online/blog"]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="黄仓库在线 首页">
+      <span class="logo-mark" aria-hidden="true">仓</span>
+      <span>黄仓库在线</span>
+    </a>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#s1" class="is-active">平台概览</a></li>
+        <li><a href="#s2">能力模块</a></li>
+        <li><a href="#s3">在线查货</a></li>
+        <li><a href="#s4">多仓协同</a></li>
+        <li><a href="#s5">运营动态</a></li>
+        <li><a href="#s6">常见问题</a></li>
+        <li><a href="#s7">联系咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">在线仓储 · 云端查货</span>
+        <h1>黄仓库在线：让每一票货物都随时可查</h1>
+        <p class="lead">黄仓库在线是一套面向品牌商、经销商与电商团队的在线仓储管理平台。把全国合作仓的库存、出入库流水、批次效期与运输在途数据汇集到同一个网页里，打开浏览器就能查、就能管、就能导出。无需部署本地服务器，账号开通当天即可上线使用。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#s3">立即体验在线查货</a>
+          <a class="btn btn-ghost" href="#s7">预约仓储顾问</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>1,860+</strong><span>合作仓储节点</span></div>
+          <div><strong>3.2 亿件</strong><span>年度在库件数</span></div>
+          <div><strong>99.96%</strong><span>库存账实准确率</span></div>
+          <div><strong>7×24</strong><span>在线查询不中断</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1000&q=70" alt="黄仓库在线的现代化仓储货架与在线库存看板" loading="lazy" width="1000" height="750">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 平台概览 -->
+  <section id="s1">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Platform Overview</span>
+        <h2>为什么团队选择黄仓库在线</h2>
+        <p>库存数据分散在表格、聊天记录和各个仓库的本地系统里，是许多团队最头疼的事。黄仓库在线把分散的仓储信息统一到网页端，让查询、核对与决策在几分钟内完成。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>数据一屏可见</h3>
+          <p>全国仓库的入库、上架、拣货、出库与盘点数据实时汇总，在黄仓库在线的首页看板即可看到当日总进出量与异常预警，不必再逐仓询问。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>库存随时可查</h3>
+          <p>输入商品编码、批次或库位号，在线仓储管理模块立刻返回可用数量、锁定数量与在途数量，账实差异一眼看清，减少人工对账时间。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>权限清晰可控</h3>
+          <p>支持按角色、按仓库、按商品类目分配查看与操作权限。财务只看金额与报表，运营只看库存与时效，保障数据安全同时不增加使用门槛。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 能力模块 -->
+  <section id="s2" class="bg-white">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Capabilities</span>
+        <h2>黄仓库在线的核心能力模块</h2>
+        <p>从货物入仓到最终签收，平台以模块化方式拆解仓储环节，用户可按照自身业务节奏逐步启用。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>入库收货管理</h3>
+          <p>支持预约到货、卸货排队、验收拍照与差异登记。扫码关联采购单，收货异常自动推送责任人，避免货物在月台滞留。</p>
+        </article>
+        <article class="card">
+          <h3>库位与批次追溯</h3>
+          <p>以二维码标识库位与批次，记录每一件商品的流转轨迹，配合效期提醒，为食品、美妆与医药类客户提供可追溯依据。</p>
+        </article>
+        <article class="card">
+          <h3>出库波次与打单</h3>
+          <p>平台按订单优先级自动合并波次，生成拣货路径并联动面单打印，减少仓库人员来回走动，把拣货效率稳定在高位。</p>
+        </article>
+        <article class="card">
+          <h3>盘点与差异处理</h3>
+          <p>支持盲盘、动盘与全盘三种模式，盘盈盘亏自动生成差异单，责任归属与处理结论留痕，便于后续复核。</p>
+        </article>
+        <article class="card">
+          <h3>报表与分析</h3>
+          <p>库存周转天数、仓储利用率、订单履约时效等指标自动计算，支持按周、按月导出，为采购与排产提供数据支撑。</p>
+        </article>
+        <article class="card">
+          <h3>开放接口对接</h3>
+          <p>提供标准 API 与 Webhook，可与主流电商后台、ERP 与物流系统对接，订单与库存双向同步，无需人工二次录入。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 在线查货（交互：搜索 + 标签筛选 + 点赞/收藏） -->
+  <section id="s3">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Online Query</span>
+        <h2>在线查货：输入关键词即可筛选仓库场景</h2>
+        <p>下面是黄仓库在线常见的使用场景。输入关键词或点击标签，可即时筛选查看对应场景的库位、查询维度与推荐做法。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="q" placeholder="例如：效期、波次、跨境、盘点…" aria-label="筛选仓储使用场景">
+          <button class="btn btn-primary" id="qBtn" type="button">筛选</button>
+        </div>
+        <div class="tags" id="tagRow" role="group" aria-label="场景标签">
+          <button class="tag is-on" data-tag="全部" type="button">全部</button>
+          <button class="tag" data-tag="库存" type="button">库存</button>
+          <button class="tag" data-tag="出库" type="button">出库</button>
+          <button class="tag" data-tag="追溯" type="button">追溯</button>
+          <button class="tag" data-tag="协同" type="button">协同</button>
+        </div>
+      </div>
+
+      <div class="module-list" id="moduleList">
+        <article class="module" data-cat="库存" data-text="库存查询 可用数量 锁定数量 在途 看板">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=70" alt="黄仓库在线库存看板上展示可用库存与在途数量" loading="lazy" width="700" height="438">
+          <div class="body">
+            <span class="pill">库存</span>
+            <h3>实时库存看板</h3>
+            <p>按商品、仓库、客户三个维度查看可用、锁定与在途数量，库存变动秒级刷新。</p>
+            <div class="meta">
+              <span>查询维度 12 项</span>
+              <span>更新间隔 5 秒</span>
+            </div>
+          </div>
+        </article>
+        <article class="module" data-cat="出库" data-text="波次 拣货 面单 出库时效 打单">
+          <img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=700&q=70" alt="仓库工作人员在黄仓库在线系统指引下进行波次拣货" loading="lazy" width="700" height="438">
+          <div class="body">
+            <span class="pill">出库</span>
+            <h3>出库波次追踪</h3>
+            <p>查看每个波次的拣货进度、异常订单与预计发货时间，及时处理卡单。</p>
+            <div class="meta">
+              <span>支持多承运商</span>
+              <span>时效误差 &lt;15 分钟</span>
+            </div>
+          </div>
+        </article>
+        <article class="module" data-cat="追溯" data-text="批次 效期 追溯 扫码 库位">
+          <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=700&q=70" alt="通过批次与效期记录实现货品全程追溯的黄仓库在线功能" loading="lazy" width="700" height="438">
+          <div class="body">
+            <span class="pill">追溯</span>
+            <h3>批次与效期追溯</h3>
+            <p>扫码即可回看入库验收、上架库位与出库去向，效期临期自动提醒。</p>
+            <div class="meta">
+              <span>追溯颗粒度 单件</span>
+              <span>效期预警 提前 30 天</span>
+            </div>
+          </div>
+        </article>
+        <article class="module" data-cat="协同" data-text="多仓 协同 调拨 库存共享 分仓">
+          <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=700&q=70" alt="多仓协同模块展示跨区域仓库间的库存共享与调拨" loading="lazy" width="700" height="438">
+          <div class="body">
+            <span class="pill">协同</span>
+            <h3>多仓调拨协同</h3>
+            <p>跨仓库存共享视图，调拨申请、在途跟踪与到仓确认一条链完成。</p>
+            <div class="meta">
+              <span>覆盖 28 个省级区域</span>
+              <span>调拨在途可视化</span>
+            </div>
+          </div>
+        </article>
+        <article class="module" data-cat="库存" data-text="盘点 差异 盘盈 盘亏 复核">
+          <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=700&q=70" alt="黄仓库在线盘点任务执行与差异复核界面示意" loading="lazy" width="700" height="438">
+          <div class="body">
+            <span class="pill">库存</span>
+            <h3>盘点差异复核</h3>
+            <p>盘盈盘亏自动汇总，差异单流转至复核人，处理结论完整留痕。</p>
+            <div class="meta">
+              <span>支持盲盘模式</span>
+              <span>差异单平均 2 小时闭环</span>
+            </div>
+          </div>
+        </article>
+        <article class="module" data-cat="出库" data-text="跨境 海外仓 清关 头程 尾程">
+          <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=700&q=70" alt="跨境仓储场景下黄仓库在线的头程与尾程查询能力" loading="lazy" width="700" height="438">
+          <div class="body">
+            <span class="pill">出库</span>
+            <h3>跨境头尾程查询</h3>
+            <p>头程在途、清关状态与尾程派送进度归集到同一页面，减少跨系统切换。</p>
+            <div class="meta">
+              <span>对接 40 余家承运商</span>
+              <span>节点更新 每 30 分钟</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">没有匹配的场景，试试“库存”“出库”“追溯”“协同”等关键词。</p>
+
+      <div class="action-row" aria-label="内容互动">
+        <button class="mini-btn" id="likeBtn" type="button">👍 有用 <span id="likeCount">328</span></button>
+        <button class="mini-btn" id="saveBtn" type="button">☆ 收藏本页</button>
+        <button class="mini-btn" id="copyBtn" type="button">🔗 复制链接</button>
+        <button class="mini-btn" id="shareBtn" type="button">↗ 分享给同事</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 多仓协同 -->
+  <section id="s4" class="bg-white">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Multi-Warehouse</span>
+        <h2>多仓协同：把分散的库存拧成一股绳</h2>
+        <p>当业务覆盖多个区域，库存分割就成了成本黑洞。黄仓库在线以统一的库存模型支撑多仓管理，让调拨、分仓与合并库存有据可依。</p>
+      </div>
+      <div class="band">
+        <h2>黄仓库在线运行数据一览</h2>
+        <p>以下指标来自平台近十二个月的公开统计，反映在线仓储管理在真实业务中的稳定表现。</p>
+        <div class="grid-4">
+          <div><strong>1,860+</strong><span>合作仓储节点</span></div>
+          <div><strong>28</strong><span>覆盖省级区域</span></div>
+          <div><strong>99.96%</strong><span>账实准确率</span></div>
+          <div><strong>4.8 小时</strong><span>平均库存对账耗时（人工约 2 天）</span></div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>库存共享与分仓策略</h3>
+          <p>平台根据历史销量与在途时间给出分仓建议，运营可按计划把库存从主仓前置到区域仓，减少跨省配送时间与运费。每一笔调拨申请都会记录发起人、原因与预计到仓时间，便于月度复盘。</p>
+        </article>
+        <article class="card">
+          <h3>在途可视化与异常预警</h3>
+          <p>调拨在途的商品数量单独记账，不与可用库存混在一起。若某段运输超过预设时长，系统自动标黄并推送提醒，让负责人及时联系承运商，避免断货。</p>
+        </article>
+        <article class="card">
+          <h3>成本与时效双维度分析</h3>
+          <p>每笔调拨都会沉淀运费与耗时数据，黄仓库在线按季度生成对比报告，帮助管理者判断“就近发仓”与“集中备货”哪种方式更经济，为下一季度仓网布局提供依据。</p>
+        </article>
+        <article class="card">
+          <h3>团队协作与权限隔离</h3>
+          <p>区域负责人只能看到本区域仓库，总仓管理员拥有全量视图。跨区域调拨需要双方确认，操作记录不可删除，满足内控与审计的基本要求。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 运营动态 -->
+  <section id="s5">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">News &amp; Updates</span>
+        <h2>黄仓库在线的运营动态与行业观察</h2>
+        <p>平台功能迭代、仓储服务公告与一线运营经验，都会在这里同步更新。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2026-11-18</div>
+          <p><strong>新版查货速度提升：</strong>黄仓库在线对库存查询引擎做了索引重构，十万级 SKU 的查询响应由 1.2 秒降至 0.4 秒，移动端弱网环境下也保持可用。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2026-10-27</div>
+          <p><strong>效期预警上线：</strong>针对食品、化妆品类客户，平台新增 30 天临期自动提醒，可按仓库、类目分别设置阈值，减少过期报废。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2026-09-09</div>
+          <p><strong>华南新增三处合作仓：</strong>广州、佛山、东莞三处仓库接入黄仓库在线，区域内商家可选择就近入库，尾程平均缩短半天。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2026-08-21</div>
+          <p><strong>开放接口文档升级：</strong>平台重新整理了 API 文档，增加订单同步、库存回传与异常回调三组示例，对接周期由 5 天缩短至 2 天。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2026-07-30</div>
+          <p><strong>旺季保障方案发布：</strong>针对大促期间订单激增，黄仓库在线提供波次预排与临时库位扩容预案，帮助客户平稳度过高峰。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="s6" class="bg-white">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于黄仓库在线的常见问题</h2>
+        <p>点击问题可展开查看解答，若仍有疑问可通过页面下方的联系方式与我们沟通。</p>
+      </div>
+      <div class="faq" id="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button">黄仓库在线需要本地安装软件吗？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不需要。黄仓库在线是纯网页端系统，开通账号后通过浏览器即可访问，仓库现场的扫码枪与标签打印机可通过标准蓝牙或 USB 模式接入，无需额外部署服务器。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">数据多久同步一次？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>常规出入库操作实时写入，库存看板刷新间隔约 5 秒；在途与承运商节点数据每 30 分钟从合作物流方拉取一次。若使用开放接口对接自有系统，可自行设置回调频率。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">可以先试用少量仓库再决定吗？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。平台支持单仓试运行，试用期间可正常使用库存查询、出入库登记与报表导出功能，确认流程顺畅后再逐步扩展到其他仓库，避免一次性切换带来的风险。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">历史库存数据如何迁移进来？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>我们提供标准模板，将现有表格中的商品编码、批量、效期与库位信息整理后导入即可。对于已经在其他仓储系统运行的客户，可通过接口同步基础资料与期初库存。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">如何保证库存数据不被误改？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>所有库存变动都需经过单据流转，直接改数会被系统拒绝。关键操作留有操作人、时间与前后值记录，管理员可按需导出审计日志用于内部核查。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="s7">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Contact</span>
+        <h2>与黄仓库在线的仓储顾问聊一聊</h2>
+        <p>无论是单仓上线还是全国仓网规划，我们都可以先做一次免费评估，梳理现有流程中的查询与对账痛点。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>在线咨询</h3>
+          <p>工作日 9:00–21:00 在线响应，节假日上午 10:00–18:00 有人值守。可通过页面右侧入口提交仓库规模、日均单量等信息，顾问会在两个工作日内回电。</p>
+        </article>
+        <article class="card">
+          <h3>服务热线</h3>
+          <p>400-820-6600 转 2，即可接入在线仓储管理业务支持团队。建议提前准备商品类目、仓库所在地与在库件数区间，便于快速给出适配建议。</p>
+        </article>
+        <article class="card">
+          <h3>合作仓储</h3>
+          <p>若您拥有自有仓库并希望接入黄仓库在线，可提交场地面积、层高与月台数量，我们会在评估后安排现场勘查与系统对接。</p>
+        </article>
+        <article class="card">
+          <h3>数据与安全</h3>
+          <p>平台采用账号隔离与传输加密，客户数据仅用于自身仓储业务，不向第三方提供。涉及跨境业务的数据存储位置可按地区要求协商确定。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#e8b743;margin-bottom:.8rem">
+          <span class="logo-mark" aria-hidden="true">仓</span>
+          <span>黄仓库在线</span>
+        </div>
+        <p style="font-size:.88rem;color:#9aa4b8;max-width:28em">黄仓库在线专注在线仓储管理与云仓查货平台能力建设，让库存查询、出入库看板与多仓协同成为日常可用的基础工具。</p>
+      </div>
+      <div>
+        <h4>平台导航</h4>
+        <ul>
+          <li><a href="#s1">平台概览</a></li>
+          <li><a href="#s2">能力模块</a></li>
+          <li><a href="#s3">在线查货</a></li>
+          <li><a href="#s4">多仓协同</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <ul>
+          <li><a href="#s5">运营动态</a></li>
+          <li><a href="#s6">常见问题</a></li>
+          <li><a href="#s7">联系咨询</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <ul>
+          <li>服务热线：400-820-6600</li>
+          <li>商务邮箱：bd@huangcangku.online</li>
+          <li>服务时间：工作日 9:00–21:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 黄仓库在线 · 在线仓储管理平台</span>
+      <span>更新日期：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','打开导航菜单');
+    }
+  });
+
+  /* 导航高亮 */
+  var links = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function updateActive(){
+    var pos = window.scrollY + 140, idx = 0;
+    sections.forEach(function(sec, i){ if(sec && sec.offsetTop <= pos) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('is-active', i === idx); });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* Toast */
+  var toast = document.getElementById('toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var q = document.getElementById('q');
+  var modules = Array.prototype.slice.call(document.querySelectorAll('#moduleList .module'));
+  var emptyHint = document.getElementById('emptyHint');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = q.value.trim().toLowerCase();
+    var shown = 0;
+    modules.forEach(function(m){
+      var cat = m.getAttribute('data-cat');
+      var text = (m.getAttribute('data-text') + ' ' + m.textContent).toLowerCase();
+      var okTag = (activeTag === '全部') || (cat === activeTag);
+      var okKw = (!kw) || text.indexOf(kw) !== -1;
+      var ok = okTag && okKw;
+      m.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyHint.style.display = shown === 0 ? 'block' : 'none';
+  }
+  document.getElementById('qBtn').addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选场景');
+  });
+  q.addEventListener('input', applyFilter);
+  q.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ applyFilter(); } });
+
+  document.getElementById('tagRow').addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn) return;
+    Array.prototype.forEach.call(this.querySelectorAll('.tag'), function(t){ t.classList.remove('is-on'); });
+    btn.classList.add('is-on');
+    activeTag = btn.getAttribute('data-tag');
+    applyFilter();
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('is-active', liked);
+    showToast(liked ? '感谢反馈，已记录“有用”' : '已取消“有用”');
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  saveBtn.addEventListener('click', function(){
+    saved = !saved;
+    saveBtn.classList.toggle('is-saved', saved);
+    saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏本页';
+    showToast(saved ? '已收藏本页，方便下次查看' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = location.href;
+    function done(){ showToast('页面链接已复制到剪贴板'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.share){
+      navigator.share({title:'黄仓库在线', text:'黄仓库在线：在线仓储管理与云仓查货平台', url:url})
+        .then(function(){ showToast('感谢分享'); })
+        .catch(function(){ showToast('已取消分享'); });
+    } else {
+      showToast('可复制链接后发给同事：' + url.replace(/^https?:\/\//,''));
+    }
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-item'), function(item){
+    var btn = item.querySelector('.faq-q');
+    var ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      Array.prototype.forEach.call(document.querySelectorAll('.faq-item'), function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = '0px';
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 40 + 'px';
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 图片加载失败降级 */
+  Array.prototype.forEach.call(document.images, function(img){
+    img.addEventListener('error', function(){
+      img.style.background = 'linear-gradient(140deg,#f7edd6,#e6e9f0)';
+      img.style.minHeight = '180px';
+      img.removeAttribute('src');
+    });
+  });
+})();
+</script>
+</body>
+</html>
